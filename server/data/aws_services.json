@@ -1,0 +1,72 @@
+{
+  "services": [
+    {
+      "id": "EC2",
+      "name": "Amazon EC2",
+      "category": "Compute",
+      "description": "Amazon Elastic Compute Cloud provides scalable virtual servers in the AWS cloud.",
+      "common_use_cases": [
+        "Hosting web applications",
+        "Running backend services",
+        "Deploying DevOps tools"
+      ],
+      "best_practices": [
+        "Use IAM roles instead of hardcoded credentials",
+        "Enable CloudWatch monitoring",
+        "Restrict security group access",
+        "Use Auto Scaling for variable workloads"
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "Amazon S3",
+      "category": "Storage",
+      "description": "Amazon Simple Storage Service provides scalable object storage.",
+      "common_use_cases": [
+        "Application backups",
+        "Static website hosting",
+        "Storing application logs"
+      ],
+      "best_practices": [
+        "Block public access by default",
+        "Enable bucket versioning",
+        "Use encryption at rest",
+        "Apply least-privilege bucket policies"
+      ]
+    },
+    {
+      "id": "EKS",
+      "name": "Amazon EKS",
+      "category": "Containers",
+      "description": "Amazon Elastic Kubernetes Service provides managed Kubernetes clusters.",
+      "common_use_cases": [
+        "Container orchestration",
+        "Microservices deployment",
+        "Scalable application hosting"
+      ],
+      "best_practices": [
+        "Use IAM roles for service accounts or EKS Pod Identity",
+        "Configure resource requests and limits",
+        "Enable cluster logging",
+        "Use network policies where supported"
+      ]
+    },
+    {
+      "id": "IAM",
+      "name": "AWS IAM",
+      "category": "Security",
+      "description": "AWS Identity and Access Management controls access to AWS resources.",
+      "common_use_cases": [
+        "Managing user permissions",
+        "Creating service roles",
+        "Controlling application access"
+      ],
+      "best_practices": [
+        "Follow least-privilege access",
+        "Enable MFA",
+        "Rotate credentials when necessary",
+        "Avoid using root account credentials"
+      ]
+    }
+  ]
+}

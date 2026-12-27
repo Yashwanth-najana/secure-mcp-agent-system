@@ -1,0 +1,53 @@
+
+flowchart TB
+    subgraph Departments["Enterprise Departments"]
+        SUP["Support"]
+        ENG["Engineering"]
+        SALES["Sales"]
+        DS["Data Science"]
+    end
+
+    subgraph Hosts["MCP Hosts - AI Applications"]
+        H1["Support AI Assistant"]
+        H2["Engineering AI Assistant"]
+        H3["Sales AI Assistant"]
+        H4["Data Science AI Workspace"]
+    end
+
+    subgraph Platform["Enterprise MCP Platform"]
+        IDP["Enterprise Identity Provider"]
+        GW["MCP Gateway<br/>Authentication • Authorization<br/>Routing • Rate Limiting"]
+        
+        subgraph Servers["Domain MCP Servers"]
+            K["Enterprise Knowledge<br/>MCP Server"]
+            O["Engineering Operations<br/>MCP Server"]
+        end
+    end
+
+    subgraph Systems["Enterprise Backend Systems"]
+        KB["Knowledge Base / CMS"]
+        CRM["CRM / Product Catalog"]
+        MON["Monitoring / Logs"]
+        CI["CI/CD / Deployment Platform"]
+        ITSM["Incident / Change Management"]
+    end
+
+    SUP --> H1
+    ENG --> H2
+    SALES --> H3
+    DS --> H4
+
+    H1 --> GW
+    H2 --> GW
+    H3 --> GW
+    H4 --> GW
+
+    IDP --> GW
+    GW -->|"Streamable HTTP"| K
+    GW -->|"Streamable HTTP"| O
+
+    K --> KB
+    K --> CRM
+    O --> MON
+    O --> CI
+    O --> ITSM

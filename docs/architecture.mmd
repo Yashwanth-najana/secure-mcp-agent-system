@@ -1,0 +1,52 @@
+
+flowchart TB
+    User["Developer / User"]
+
+    subgraph ClientSide["MCP Client"]
+        Client["Python MCP Client"]
+        Token["HMAC Token Generation"]
+        Human["Human Approval Confirmation"]
+    end
+
+    subgraph Transport["Authenticated Transport"]
+        HTTP["Streamable HTTP"]
+        Auth["HMAC-SHA256 Token Verification"]
+    end
+
+    subgraph Server["Secure AWS DevOps MCP Server"]
+        Validation["Input Validation and Sanitization"]
+        Tools["MCP Tools"]
+        Resources["MCP Resources"]
+        Prompts["Secure MCP Prompts"]
+        Approval["Human-in-the-Loop Approval"]
+    end
+
+    subgraph Knowledge["Validated Local Knowledge Base"]
+        AWS["aws_services.json"]
+        Troubleshooting["troubleshooting.json"]
+        Schema["Dataset Schema Validation"]
+    end
+
+    User --> Client
+    Client --> Token
+    Token --> HTTP
+    HTTP --> Auth
+    Auth -->|Authenticated Request| Validation
+
+    Validation --> Tools
+    Validation --> Resources
+    Validation --> Prompts
+    Validation --> Approval
+
+    Tools --> Schema
+    Resources --> Schema
+    Schema --> AWS
+    Schema --> Troubleshooting
+
+    Approval -->|Approval Request| Human
+    Human -->|Explicit Confirmation| Approval
+
+    Tools --> Client
+    Resources --> Client
+    Prompts --> Client
+    Approval --> Client

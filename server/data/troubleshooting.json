@@ -1,0 +1,72 @@
+{
+  "issues": [
+    {
+      "id": "EC2_CONNECTION_FAILED",
+      "category": "EC2",
+      "issue": "Unable to connect to EC2 instance",
+      "possible_causes": [
+        "Incorrect security group rules",
+        "Incorrect SSH key",
+        "Instance is stopped",
+        "Network ACL blocking traffic"
+      ],
+      "solutions": [
+        "Verify instance state",
+        "Check inbound SSH access",
+        "Verify SSH key permissions",
+        "Review network ACL and routing configuration"
+      ]
+    },
+    {
+      "id": "DOCKER_CONTAINER_FAILED",
+      "category": "Docker",
+      "issue": "Docker container exits unexpectedly",
+      "possible_causes": [
+        "Application startup failure",
+        "Missing environment variables",
+        "Incorrect container configuration",
+        "Insufficient resources"
+      ],
+      "solutions": [
+        "Check container logs",
+        "Validate environment variables",
+        "Inspect container configuration",
+        "Check CPU and memory usage"
+      ]
+    },
+    {
+      "id": "EKS_POD_CRASH",
+      "category": "Kubernetes",
+      "issue": "Kubernetes pod enters CrashLoopBackOff",
+      "possible_causes": [
+        "Application startup error",
+        "Incorrect configuration",
+        "Failed health probes",
+        "Insufficient memory"
+      ],
+      "solutions": [
+        "Run kubectl logs",
+        "Run kubectl describe pod",
+        "Check readiness and liveness probes",
+        "Review resource requests and limits"
+      ]
+    },
+    {
+      "id": "JENKINS_PIPELINE_FAILED",
+      "category": "Jenkins",
+      "issue": "Jenkins CI/CD pipeline fails",
+      "possible_causes": [
+        "Incorrect credentials",
+        "Build dependency failure",
+        "Agent connectivity issues",
+        "Incorrect pipeline configuration"
+      ],
+      "solutions": [
+        "Review Jenkins console output",
+        "Verify Jenkins credentials",
+        "Check agent connectivity",
+        "Validate Jenkinsfile syntax"
+      ]
+    }
+  ]
+}
