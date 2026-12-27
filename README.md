@@ -306,3 +306,19 @@ See [SECURITY.md](docs/SECURITY.md) for recommended production improvements.
 ## Author
 
 Developed as a hands-on project to demonstrate secure MCP server and client development, agent security controls, and AWS DevOps knowledge integration.
+
+## AI Agent Security & Threat Modeling Assessment
+
+This repository includes a security review of the MCP-based agent system.
+
+### Security Review Documents
+
+1. [Architecture Decision Record](docs/SECURITY_REVIEW/ADR-001-SECURITY-ARCHITECTURE.md)
+2. [STRIDE Threat Model](docs/SECURITY_REVIEW/STRIDE-THREAT-MODEL.md)
+3. [Governance Policy Matrix](docs/SECURITY_REVIEW/GOVERNANCE-POLICY-MATRIX.md)
+4. [Incident Response Runbook](docs/SECURITY_REVIEW/INCIDENT-RESPONSE-RUNBOOK.md)
+5. [Monitoring Signals and Alerts](docs/SECURITY_REVIEW/MONITORING-AND-ALERTS.md)
+
+The review documents system principals, trust boundaries, data classifications, six STRIDE threat categories, governance controls, incident response procedures, and monitoring recommendations.
+
+**Assessment scope:** Security architecture review and threat modeling for an MCP-based agent system.
